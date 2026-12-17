@@ -20,11 +20,13 @@ In Silo, go to **Settings > Plugins**, add a repository and paste this address
 (not the GitHub page link):
 
 ```
-https://raw.githubusercontent.com/jonatronnn/silo-extra-ratings/main/catalog.json
+https://raw.githubusercontent.com/jonatronnn/silo-plugins/main/catalog.json
 ```
 
-Extra Ratings then shows up in the plugin catalog, and Silo offers each new
-release as an update.
+That's the catalog of all my Silo plugins
+([silo-plugins](https://github.com/jonatronnn/silo-plugins)). Extra Ratings then
+shows up in the plugin catalog, and Silo offers each new release as an update.
+This repo's own `catalog.json` works too, for Extra Ratings alone.
 
 ### From a file
 
