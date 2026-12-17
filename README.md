@@ -27,6 +27,7 @@ alongside the official MDBList plugin (which gives IMDb, TMDB and Rotten Tomatoe
    - `silo-extra-ratings-linux-arm64`: Raspberry Pi 4/5 and other ARM boards
    - `silo-extra-ratings-darwin-arm64`: Apple Silicon Mac
    - `silo-extra-ratings-freebsd-amd64`: TrueNAS CORE and other FreeBSD systems
+   - `silo-extra-ratings-freebsd-arm64`: FreeBSD on ARM
 2. Open the plugin's settings:
    - **MDBList API key** (free, from mdblist.com > Preferences > API). This
      gives you Metacritic and Letterboxd. You can use the same key as the
@@ -57,6 +58,14 @@ Needs Go 1.26 or later. Run `go test ./...`, then
 `go build -trimpath -ldflags="-s -w -X main.version=0.1.0" -o plugin .`
 
 Or `make build-all` to build every platform into `dist/`.
+
+## Releasing
+
+Bump `version` in `manifest.json`, add notes in
+`.github/release-notes/v<version>.md` (optional), then run **Actions > Release
+> Run workflow** with the version, e.g. `0.1.0`. It runs the tests, builds every
+platform and publishes the binaries with a `SHA256SUMS` file on a release
+tagged `v<version>`.
 
 ## Licence and credits
 
