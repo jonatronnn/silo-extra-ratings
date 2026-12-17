@@ -9,11 +9,6 @@ shows in your Silo library.
 | Letterboxd | MDBList (films only) | `4.0` (out of 5) |
 | Trakt | Trakt API if you add a client ID, otherwise MDBList | `79%` |
 
-**TheTVDB isn't included.** TheTVDB's API has no user ratings, only a
-popularity "score" that TheTVDB says isn't a rating, and MDBList has no TVDB
-ratings either. Silo can still show a TVDB rating that comes from an `.nfo`
-file.
-
 The plugin sends only these three ratings and nothing else, so it can run
 alongside the official MDBList plugin (which gives IMDb, TMDB and Rotten Tomatoes).
 
@@ -76,5 +71,5 @@ AGPL-3.0-only, see [LICENSE](LICENSE). Based on Silo's official
 Ratings are fetched at run time with your own MDBList key and Trakt client ID,
 for your own server. Metacritic, Letterboxd and Trakt don't allow their
 ratings to be redistributed, so don't republish the data. Metacritic,
-Letterboxd, Trakt, MDBList and TheTVDB are trademarks of their owners; this
+Letterboxd, Trakt and MDBList are trademarks of their owners; this
 project isn't affiliated with or endorsed by any of them.
