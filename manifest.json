@@ -1,0 +1,117 @@
+{
+  "plugin_id": "community.extra-ratings",
+  "version": "0.1.0",
+  "checksum": "__CHECKSUM__",
+  "silo_api_version": "v1",
+  "presentation": {
+    "display_name": "Extra Ratings (Metacritic, Letterboxd, Trakt)",
+    "summary": "Adds Metacritic, Letterboxd and Trakt ratings to movies and shows, from MDBList and Trakt.",
+    "description_markdown": "Adds three more rating sources to titles another provider already identified:\n\n- **Metacritic** (Metascore, out of 100) and **Letterboxd** (out of 5, films only) from MDBList.\n- **Trakt** (as a percentage) straight from the Trakt API when you add a Trakt client ID, otherwise MDBList's copy, which Trakt no longer updates.\n\nIt sends nothing else, so it can run beside the official MDBList plugin. Silo shows the new sources only after an administrator ticks them under Settings > Library & Metadata > Ratings.\n\nTheTVDB is not included: its API has no user ratings to fetch.",
+    "setup_markdown": "1. Add your free **MDBList API key** (mdblist.com > Preferences > API). This gives Metacritic and Letterboxd.\n2. Optional: add a **Trakt client ID** for current Trakt ratings. Create an app at trakt.tv/oauth/applications (any name, redirect URI `urn:ietf:wg:oauth:2.0:oob`) and copy its Client ID.\n3. Make sure this provider sits *below* your primary provider (TMDB) in each library's metadata provider chain.\n4. Tick Metacritic, Letterboxd and Trakt under Settings > Library & Metadata > Ratings.\n\nSilo's hourly Bulk Metadata Enrichment task fills your existing library, up to 100 titles per MDBList request (the free MDBList tier allows 1000 requests a day).",
+    "homepage_url": "https://mdblist.com",
+    "publisher_name": "Personal build",
+    "license_spdx": "AGPL-3.0-only"
+  },
+  "supported_platforms": [
+    {
+      "os": "darwin",
+      "arch": "arm64"
+    },
+    {
+      "os": "freebsd",
+      "arch": "amd64"
+    },
+    {
+      "os": "freebsd",
+      "arch": "arm64"
+    },
+    {
+      "os": "linux",
+      "arch": "amd64"
+    },
+    {
+      "os": "linux",
+      "arch": "arm64"
+    }
+  ],
+  "capabilities": [
+    {
+      "type": "metadata_provider.v1",
+      "id": "extra-ratings",
+      "display_name": "Extra Ratings",
+      "description": "Metacritic, Letterboxd and Trakt ratings. Enrichment only: never identifies an item and sends nothing but these ratings.",
+      "metadata": {
+        "lookup_provider_ids": [
+          "imdb",
+          "tmdb"
+        ],
+        "bulk_lookup_limit": 100,
+        "default_priority": {
+          "movie": 9,
+          "series": 9
+        },
+        "rating_sources": [
+          {
+            "id": "metacritic",
+            "name": "Metacritic",
+            "label": "Metacritic",
+            "scale": 100
+          },
+          {
+            "id": "letterboxd",
+            "name": "Letterboxd",
+            "label": "Letterboxd",
+            "scale": 5
+          },
+          {
+            "id": "trakt",
+            "name": "Trakt",
+            "label": "Trakt",
+            "scale": 100,
+            "percent": true
+          }
+        ]
+      }
+    }
+  ],
+  "global_config_schema": [
+    {
+      "key": "account",
+      "title": "MDBList Account",
+      "description": "MDBList API key, for Metacritic and Letterboxd (and Trakt if no Trakt client ID is set).",
+      "json_schema": "{\"type\":\"object\",\"properties\":{\"api_key\":{\"type\":\"string\"}},\"additionalProperties\":false}",
+      "required": false,
+      "admin_form": {
+        "submit_label": "Save MDBList account",
+        "fields": [
+          {
+            "key": "api_key",
+            "label": "API Key",
+            "description": "Free API key from your MDBList preferences page.",
+            "control": "ADMIN_FORM_CONTROL_PASSWORD",
+            "secret": true
+          }
+        ]
+      }
+    },
+    {
+      "key": "trakt",
+      "title": "Trakt App",
+      "description": "Optional Trakt client ID, for current Trakt ratings straight from Trakt.",
+      "json_schema": "{\"type\":\"object\",\"properties\":{\"client_id\":{\"type\":\"string\"}},\"additionalProperties\":false}",
+      "required": false,
+      "admin_form": {
+        "submit_label": "Save Trakt app",
+        "fields": [
+          {
+            "key": "client_id",
+            "label": "Client ID",
+            "description": "Client ID of an app you created at trakt.tv/oauth/applications.",
+            "control": "ADMIN_FORM_CONTROL_PASSWORD",
+            "secret": true
+          }
+        ]
+      }
+    }
+  ]
+}
