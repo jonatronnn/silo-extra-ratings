@@ -14,6 +14,20 @@ alongside the official MDBList plugin (which gives IMDb, TMDB and Rotten Tomatoe
 
 ## Install
 
+### From a plugin repository (gets updates)
+
+In Silo, go to **Settings > Plugins**, add a repository and paste this address
+(not the GitHub page link):
+
+```
+https://raw.githubusercontent.com/jonatronnn/silo-extra-ratings/main/catalog.json
+```
+
+Extra Ratings then shows up in the plugin catalog, and Silo offers each new
+release as an update.
+
+### From a file
+
 1. Download the binary that matches your server from the
    [latest release](https://github.com/jonatronnn/silo-extra-ratings/releases/latest).
    In Silo, go to **Settings > Plugins > Install from a file > Choose plugin file...**,

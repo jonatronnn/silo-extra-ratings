@@ -45,3 +45,11 @@ jobs:
           notes=".github/release-notes/v$VERSION.md"
           if [ -f "$notes" ]; then set -- --notes-file "$notes"; else set -- --generate-notes; fi
           gh release create "v$VERSION" dist/* --target "$GITHUB_SHA" --title "v$VERSION" "$@"
+      - name: Update catalog.json for Silo
+        run: |
+          python3 scripts/catalog.py manifest.json dist/SHA256SUMS "$VERSION" > catalog.json
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add catalog.json
+          git diff --cached --quiet || git commit -m "Catalog: v$VERSION"
+          git push origin HEAD:main

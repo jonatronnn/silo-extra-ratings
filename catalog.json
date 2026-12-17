@@ -1,0 +1,146 @@
+{
+  "plugins": [
+    {
+      "manifest": {
+        "plugin_id": "community.extra-ratings",
+        "version": "0.1.0",
+        "silo_api_version": "v1",
+        "presentation": {
+          "display_name": "Extra Ratings (Metacritic, Letterboxd, Trakt)",
+          "summary": "Adds Metacritic, Letterboxd and Trakt ratings to movies and shows, from MDBList and Trakt.",
+          "description_markdown": "Adds three more rating sources to titles another provider already identified:\n\n- **Metacritic** (Metascore, out of 100) and **Letterboxd** (out of 5, films only) from MDBList.\n- **Trakt** (as a percentage) straight from the Trakt API when you add a Trakt client ID, otherwise MDBList's copy, which Trakt no longer updates.\n\nIt sends nothing else, so it can run beside the official MDBList plugin. Silo shows the new sources only after an administrator ticks them under Settings > Library & Metadata > Ratings.\n\nTheTVDB is not included: its API has no user ratings to fetch.",
+          "setup_markdown": "1. Add your free **MDBList API key** (mdblist.com > Preferences > API). This gives Metacritic and Letterboxd.\n2. Optional: add a **Trakt client ID** for current Trakt ratings. Create an app at trakt.tv/oauth/applications (any name, redirect URI `urn:ietf:wg:oauth:2.0:oob`) and copy its Client ID.\n3. Make sure this provider sits *below* your primary provider (TMDB) in each library's metadata provider chain.\n4. Tick Metacritic, Letterboxd and Trakt under Settings > Library & Metadata > Ratings.\n\nSilo's hourly Bulk Metadata Enrichment task fills your existing library, up to 100 titles per MDBList request (the free MDBList tier allows 1000 requests a day).",
+          "homepage_url": "https://mdblist.com",
+          "publisher_name": "Personal build",
+          "license_spdx": "AGPL-3.0-only"
+        },
+        "supported_platforms": [
+          {
+            "os": "darwin",
+            "arch": "arm64"
+          },
+          {
+            "os": "freebsd",
+            "arch": "amd64"
+          },
+          {
+            "os": "freebsd",
+            "arch": "arm64"
+          },
+          {
+            "os": "linux",
+            "arch": "amd64"
+          },
+          {
+            "os": "linux",
+            "arch": "arm64"
+          }
+        ],
+        "capabilities": [
+          {
+            "type": "metadata_provider.v1",
+            "id": "extra-ratings",
+            "display_name": "Extra Ratings",
+            "description": "Metacritic, Letterboxd and Trakt ratings. Enrichment only: never identifies an item and sends nothing but these ratings.",
+            "metadata": {
+              "lookup_provider_ids": [
+                "imdb",
+                "tmdb"
+              ],
+              "bulk_lookup_limit": 100,
+              "default_priority": {
+                "movie": 9,
+                "series": 9
+              },
+              "rating_sources": [
+                {
+                  "id": "metacritic",
+                  "name": "Metacritic",
+                  "label": "Metacritic",
+                  "scale": 100
+                },
+                {
+                  "id": "letterboxd",
+                  "name": "Letterboxd",
+                  "label": "Letterboxd",
+                  "scale": 5
+                },
+                {
+                  "id": "trakt",
+                  "name": "Trakt",
+                  "label": "Trakt",
+                  "scale": 100,
+                  "percent": true
+                }
+              ]
+            }
+          }
+        ],
+        "global_config_schema": [
+          {
+            "key": "account",
+            "title": "MDBList Account",
+            "description": "MDBList API key, for Metacritic and Letterboxd (and Trakt if no Trakt client ID is set).",
+            "json_schema": "{\"type\":\"object\",\"properties\":{\"api_key\":{\"type\":\"string\"}},\"additionalProperties\":false}",
+            "required": false,
+            "admin_form": {
+              "submit_label": "Save MDBList account",
+              "fields": [
+                {
+                  "key": "api_key",
+                  "label": "API Key",
+                  "description": "Free API key from your MDBList preferences page.",
+                  "control": 3,
+                  "secret": true
+                }
+              ]
+            }
+          },
+          {
+            "key": "trakt",
+            "title": "Trakt App",
+            "description": "Optional Trakt client ID, for current Trakt ratings straight from Trakt.",
+            "json_schema": "{\"type\":\"object\",\"properties\":{\"client_id\":{\"type\":\"string\"}},\"additionalProperties\":false}",
+            "required": false,
+            "admin_form": {
+              "submit_label": "Save Trakt app",
+              "fields": [
+                {
+                  "key": "client_id",
+                  "label": "Client ID",
+                  "description": "Client ID of an app you created at trakt.tv/oauth/applications.",
+                  "control": 3,
+                  "secret": true
+                }
+              ]
+            }
+          }
+        ]
+      },
+      "repo_url": "https://github.com/jonatronnn/silo-extra-ratings",
+      "tag": "v0.1.0",
+      "binaries": {
+        "darwin/arm64": {
+          "url": "https://github.com/jonatronnn/silo-extra-ratings/releases/download/v0.1.0/silo-extra-ratings-darwin-arm64",
+          "checksum": "f5536dd385cdbcfa7c4f1a62376484892ea163467e27c1870fbd4f0a7b4fcc8b"
+        },
+        "freebsd/amd64": {
+          "url": "https://github.com/jonatronnn/silo-extra-ratings/releases/download/v0.1.0/silo-extra-ratings-freebsd-amd64",
+          "checksum": "d376826b3bbe85243b1faa3a5d6c016a98d43c122373be5c176321465e884d40"
+        },
+        "freebsd/arm64": {
+          "url": "https://github.com/jonatronnn/silo-extra-ratings/releases/download/v0.1.0/silo-extra-ratings-freebsd-arm64",
+          "checksum": "5a7f9ffedb58be1b1c67dda576968627ee3e814c664c83f30a0bdf7f31a405cf"
+        },
+        "linux/amd64": {
+          "url": "https://github.com/jonatronnn/silo-extra-ratings/releases/download/v0.1.0/silo-extra-ratings-linux-amd64",
+          "checksum": "b442b9fcf10d52cb5f1cded9f0af4caac82f237c150c466c8c8d84401e130e12"
+        },
+        "linux/arm64": {
+          "url": "https://github.com/jonatronnn/silo-extra-ratings/releases/download/v0.1.0/silo-extra-ratings-linux-arm64",
+          "checksum": "93547458d05fd2af492c60c077c2374608afa012229c69ffa391da9111b6abaa"
+        }
+      }
+    }
+  ]
+}
