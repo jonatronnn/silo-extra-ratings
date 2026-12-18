@@ -11,8 +11,12 @@
           "description_markdown": "Adds three more rating sources to titles another provider already identified:\n\n- **Metacritic** (Metascore, out of 100) and **Letterboxd** (out of 5, films only) from MDBList.\n- **Trakt** (as a percentage) straight from the Trakt API when you add a Trakt client ID, otherwise MDBList's copy, which Trakt no longer updates.\n\nIt sends nothing else, so it can run beside the official MDBList plugin. Silo shows the new sources only after an administrator ticks them under Settings > Library & Metadata > Ratings.",
           "setup_markdown": "1. Add your free **MDBList API key** (mdblist.com > Preferences > API). This gives Metacritic and Letterboxd.\n2. Optional: add a **Trakt client ID** for current Trakt ratings. Create an app at trakt.tv/oauth/applications (any name, redirect URI `urn:ietf:wg:oauth:2.0:oob`) and copy its Client ID.\n3. Make sure this provider sits *below* your primary provider (TMDB) in each library's metadata provider chain.\n4. Tick Metacritic, Letterboxd and Trakt under Settings > Library & Metadata > Ratings.\n\nSilo's hourly Bulk Metadata Enrichment task fills your existing library, up to 100 titles per MDBList request (the free MDBList tier allows 1000 requests a day).",
           "homepage_url": "https://mdblist.com",
-          "publisher_name": "Personal build",
-          "license_spdx": "AGPL-3.0-only"
+          "publisher_name": "jonatronnn",
+          "license_spdx": "AGPL-3.0-only",
+          "publisher_url": "https://github.com/jonatronnn",
+          "source_url": "https://github.com/jonatronnn/silo-extra-ratings",
+          "support_url": "https://github.com/jonatronnn/silo-extra-ratings/issues",
+          "changelog_url": "https://github.com/jonatronnn/silo-extra-ratings/releases"
         },
         "supported_platforms": [
           {
