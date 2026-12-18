@@ -3,7 +3,7 @@
     {
       "manifest": {
         "plugin_id": "community.extra-ratings",
-        "version": "0.1.1",
+        "version": "1.0.2",
         "silo_api_version": "v1",
         "presentation": {
           "display_name": "Extra Ratings",
@@ -118,27 +118,27 @@
         ]
       },
       "repo_url": "https://github.com/jonatronnn/silo-extra-ratings",
-      "tag": "v0.1.1",
+      "tag": "v1.0.2",
       "binaries": {
         "darwin/arm64": {
-          "url": "https://github.com/jonatronnn/silo-extra-ratings/releases/download/v0.1.1/silo-extra-ratings-darwin-arm64",
-          "checksum": "d9a11170727fd256e95900ac2d8aff1ab8d7b12a354120dcc72f1e84c9f8b527"
+          "url": "https://github.com/jonatronnn/silo-extra-ratings/releases/download/v1.0.2/silo-extra-ratings-darwin-arm64",
+          "checksum": "c6d6d62822dfc37cd03ca11d638613a6cdd557274f740a8759caacbd82d5c732"
         },
         "freebsd/amd64": {
-          "url": "https://github.com/jonatronnn/silo-extra-ratings/releases/download/v0.1.1/silo-extra-ratings-freebsd-amd64",
-          "checksum": "5ff05e561a6096c4ec9b96a016321bbccdbc4886834f48ec170be4e3139c8d12"
+          "url": "https://github.com/jonatronnn/silo-extra-ratings/releases/download/v1.0.2/silo-extra-ratings-freebsd-amd64",
+          "checksum": "ddbffe9ae14d125112e533fb0f19d5f576a73f0c5775bf0a53322867c6d5b7a6"
         },
         "freebsd/arm64": {
-          "url": "https://github.com/jonatronnn/silo-extra-ratings/releases/download/v0.1.1/silo-extra-ratings-freebsd-arm64",
-          "checksum": "e6da78a903525e76eaccc4ee080d86489afa580fbb6e59a49a8abbc5f9469665"
+          "url": "https://github.com/jonatronnn/silo-extra-ratings/releases/download/v1.0.2/silo-extra-ratings-freebsd-arm64",
+          "checksum": "ecc5116a4d8ecfb7b4eab2a3476a3bd101938d0eca18a0fd92e1c2c58ce3a217"
         },
         "linux/amd64": {
-          "url": "https://github.com/jonatronnn/silo-extra-ratings/releases/download/v0.1.1/silo-extra-ratings-linux-amd64",
-          "checksum": "3af84278670cea36dfc050a0e39db92eabe5bab0a8a075258cd4bbc050891172"
+          "url": "https://github.com/jonatronnn/silo-extra-ratings/releases/download/v1.0.2/silo-extra-ratings-linux-amd64",
+          "checksum": "c5cd59e7386098bf312f7924f054905fe3b0fedc1e02bf04661dc636261075b3"
         },
         "linux/arm64": {
-          "url": "https://github.com/jonatronnn/silo-extra-ratings/releases/download/v0.1.1/silo-extra-ratings-linux-arm64",
-          "checksum": "02ec32e9e73cd542233706372bd866ca599bedf19b677099afcb9921ddf14dcf"
+          "url": "https://github.com/jonatronnn/silo-extra-ratings/releases/download/v1.0.2/silo-extra-ratings-linux-arm64",
+          "checksum": "7c27b9cf05e37b63be6f4b8532e64a2d6c3cc1d64e7b7ecd1a5b006bc845b001"
         }
       }
     }
